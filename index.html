@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/png" href="assets/asset-df70dd67.png" />
+<title>Boozy Bingo by BarCrawling.app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --bg:#06060c; --bg2:#0a0a15; --panel:#101020; --panel2:#151529;
+    --ink:#f6f3ff; --muted:#b9b3d1; --dim:#8a84a6;
+    --pink:#ff2e9a; --purple:#8b5cf6; --teal:#14e0c8; --gold:#ffc93c;
+    --line:rgba(255,255,255,.11);
+    --grad:linear-gradient(92deg,#ff2e9a 0%,#8b5cf6 52%,#14e0c8 100%);
+    --disp:"Bungee",system-ui,sans-serif;
+    --body:"Archivo",system-ui,sans-serif;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(700px 380px at 12% -60px, rgba(255,46,154,.16), transparent 65%),
+      radial-gradient(760px 420px at 88% 240px, rgba(20,224,200,.10), transparent 65%),
+      radial-gradient(600px 500px at 50% 1200px, rgba(139,92,246,.10), transparent 65%);}
+  a{color:var(--teal)}
+  img{max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 72px;position:relative;z-index:1}
+  ::selection{background:var(--pink);color:#fff}
+
+  /* ---------- sponsor strip ---------- */
+  .sponsor{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0 4px}
+  .sponsor .logo-full{height:52px;width:auto;display:block}
+  .sponsor .logo-mark-top{height:54px;width:54px;object-fit:contain;display:block;flex:none;filter:drop-shadow(0 0 12px rgba(255,46,154,.5))}
+  .sponsor .sp-txt{margin-left:auto;text-align:right;font-size:12.5px;color:var(--dim);line-height:1.45}
+  .sponsor .sp-txt b{display:block;color:var(--ink);font-family:var(--disp);font-size:12px;letter-spacing:.06em;font-weight:400}
+  .badge-games{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,201,60,.55);color:var(--gold);border-radius:999px;padding:7px 13px;font-family:var(--disp);font-size:11px;letter-spacing:.08em;background:rgba(255,201,60,.07)}
+  @media(max-width:560px){.sponsor .sp-txt{margin-left:0;text-align:left}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:26px 0 8px;text-align:center}
+  .hero-art{border-radius:22px;overflow:hidden;border:1px solid rgba(255,201,60,.35);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 6px rgba(255,46,154,.08);position:relative}
+  .hero-art img{width:100%;height:auto;display:block;aspect-ratio:2288/1088;object-fit:cover}
+  .hero-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(6,6,12,.72));pointer-events:none}
+  .hero-art .art-cap{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:rgba(6,6,12,.78);border:1px solid var(--line);backdrop-filter:blur(6px);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+  .chip i{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none;box-shadow:0 0 10px var(--teal)}
+  .chip i.pk{background:var(--pink);box-shadow:0 0 10px var(--pink)} .chip i.gd{background:var(--gold);box-shadow:0 0 10px var(--gold)} .chip i.pp{background:var(--purple);box-shadow:0 0 10px var(--purple)}
+  h1.boozy{font-family:var(--disp);font-weight:400;line-height:.98;margin:30px 0 0;font-size:clamp(46px,10.5vw,104px);letter-spacing:.01em;
+    background:linear-gradient(180deg,#fff 8%,#ffd7ee 30%,var(--pink) 55%,var(--purple) 78%,var(--teal) 108%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 0 rgba(139,92,246,.45)) drop-shadow(0 10px 26px rgba(255,46,154,.35))}
+  .hero .byline{font-family:var(--disp);font-size:clamp(13px,2.6vw,19px);letter-spacing:.14em;color:var(--gold);margin:14px 0 0;text-shadow:0 0 18px rgba(255,201,60,.45)}
+  .hero .lede{color:var(--muted);max-width:760px;margin:16px auto 0;font-size:clamp(16px,2vw,19px)}
+  .hero .lede strong{color:var(--ink)}
+  .bulbs{display:flex;justify-content:center;gap:clamp(8px,2.4vw,18px);margin:26px auto 0;max-width:640px}
+  .bulbs i{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold);animation:bulb 1.6s ease-in-out infinite}
+  .bulbs i:nth-child(3n){background:var(--pink);box-shadow:0 0 14px var(--pink);animation-delay:.3s}
+  .bulbs i:nth-child(4n){background:var(--teal);box-shadow:0 0 14px var(--teal);animation-delay:.6s}
+  .bulbs i:nth-child(5n){background:var(--purple);box-shadow:0 0 14px var(--purple);animation-delay:.9s}
+  @keyframes bulb{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion: reduce){.bulbs i{animation:none}.ball{animation:none!important}}
+
+  /* ---------- toc ---------- */
+  .toc{position:sticky;top:0;z-index:20;background:rgba(6,6,12,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin:34px -20px 0;padding:10px 20px}
+  .toc-in{display:flex;gap:6px;flex-wrap:wrap;max-width:1120px;margin:0 auto}
+  .toc a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:700;padding:9px 13px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center;border:1px solid transparent}
+  .toc a:hover{border-color:rgba(255,46,154,.5);background:rgba(255,46,154,.08)}
+
+  section{padding:52px 0 6px;scroll-margin-top:76px}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--disp);font-size:11.5px;letter-spacing:.14em;color:var(--teal);margin:0 0 12px}
+  .kicker::before{content:"";width:26px;height:3px;border-radius:99px;background:var(--grad)}
+  .kicker.pk{color:var(--pink)} .kicker.gd{color:var(--gold)} .kicker.pp{color:#c4b0ff}
+  h2{font-family:var(--disp);font-weight:400;font-size:clamp(27px,4.6vw,42px);line-height:1.12;margin:0;letter-spacing:.01em}
+  h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede2{color:var(--muted);max-width:780px;margin:12px 0 0;font-size:clamp(15.5px,1.8vw,18px)}
+  .lede2 strong{color:var(--ink)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  @media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+  .panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .panel h3{font-family:var(--disp);font-weight:400;font-size:16.5px;margin:0 0 9px;line-height:1.35}
+  .panel p{margin:0;color:var(--muted);font-size:15px}
+  .panel p strong,.panel li strong{color:var(--ink)}
+  .panel ul{margin:10px 0 0;padding-left:19px;color:var(--muted);font-size:15px;display:grid;gap:7px}
+  .mark-sm{width:44px;height:44px;object-fit:contain;display:block;margin-bottom:12px;filter:drop-shadow(0 0 12px rgba(255,46,154,.5))}
+
+  /* ---------- playable card ---------- */
+  .play{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:26px;margin-top:28px;align-items:start}
+  .play>div{min-width:0}
+  @media(max-width:920px){.play{grid-template-columns:1fr}}
+  .bcard{background:linear-gradient(165deg,#1b1030 0%,#12081f 55%,#081a1c 100%);border:3px solid var(--gold);border-radius:24px;padding:18px 16px 16px;box-shadow:8px 8px 0 rgba(255,46,154,.55),16px 16px 0 rgba(20,224,200,.22),0 30px 60px rgba(0,0,0,.55);position:relative}
+  .bcard::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(255,255,255,.22);border-radius:18px;pointer-events:none}
+  .bcard-head{display:flex;align-items:center;gap:12px;padding:2px 4px 12px}
+  .bcard-head img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(20,224,200,.6))}
+  .bcard-head .t{line-height:1.15}
+  .bcard-head .t b{font-family:var(--disp);font-weight:400;font-size:19px;letter-spacing:.03em;display:block}
+  .bcard-head .t span{font-size:11.5px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .bcard-head .live{margin-left:auto;font-family:var(--disp);font-size:10.5px;color:#0a0a12;background:var(--teal);border-radius:999px;padding:7px 11px;letter-spacing:.08em;box-shadow:0 0 16px rgba(20,224,200,.7)}
+  .bingo-letters{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:7px}
+  .bingo-letters span{font-family:var(--disp);font-size:clamp(20px,5vw,30px);text-align:center;padding:5px 0;border-radius:12px;color:#0a0a12}
+  .bingo-letters span:nth-child(1){background:var(--pink);box-shadow:0 0 16px rgba(255,46,154,.55)}
+  .bingo-letters span:nth-child(2){background:#ff7ac0}
+  .bingo-letters span:nth-child(3){background:var(--gold);box-shadow:0 0 16px rgba(255,201,60,.5)}
+  .bingo-letters span:nth-child(4){background:var(--purple);color:#fff}
+  .bingo-letters span:nth-child(5){background:var(--teal);box-shadow:0 0 16px rgba(20,224,200,.55)}
+  .bgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  .sq{position:relative;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.055);border-radius:13px;min-height:86px;padding:8px 6px 7px;cursor:pointer;text-align:center;color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:transform .12s,background .15s,border-color .15s;width:100%;min-width:0;overflow:hidden}
+  .sq .a,.sq .v{overflow-wrap:anywhere;max-width:100%}
+  .sq:hover{border-color:rgba(255,201,60,.7)}
+  .sq:active{transform:scale(.96)}
+  .sq .a{font-size:11.8px;font-weight:700;line-height:1.22}
+  .sq .v{font-size:9.8px;color:var(--dim);font-weight:600;letter-spacing:.04em;text-transform:uppercase;line-height:1.25}
+  .sq.guar{border-color:rgba(255,201,60,.65)}
+  .sq.guar::after{content:"★ GUARANTEED";position:absolute;top:4px;right:5px;font-size:6.8px;font-weight:800;letter-spacing:.06em;color:var(--gold)}
+  .sq .stamp{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none}
+  .sq .stamp i{font-style:normal;font-family:var(--disp);font-size:9.5px;letter-spacing:0;color:#0a0a12;background:var(--teal);border:3px solid #0a0a12;outline:2px solid var(--teal);border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 6px 18px rgba(0,0,0,.5);text-align:center;line-height:1.1;padding:3px}
+  .sq.done{background:rgba(20,224,200,.14);border-color:var(--teal)}
+  .sq.done .stamp{display:flex}
+  .sq.done .a,.sq.done .v{opacity:.45}
+  .sq.free{background:radial-gradient(circle at 50% 38%,rgba(255,201,60,.35),rgba(255,46,154,.16));border-color:var(--gold);cursor:default}
+  .sq.free .a{font-family:var(--disp);font-size:15px;color:var(--gold);letter-spacing:.05em}
+  .sq.win{border-color:var(--gold);background:rgba(255,201,60,.22);box-shadow:0 0 18px rgba(255,201,60,.45)}
+  @media(max-width:480px){.sq{min-height:74px;padding:6px 4px}.sq .a{font-size:10.4px}.sq .v{font-size:8.8px}.sq .stamp i{width:44px;height:44px;font-size:8.5px}.sq.guar::after{content:"★";font-size:10px;top:3px;right:4px}.bcard{padding:14px 10px 12px;box-shadow:5px 5px 0 rgba(255,46,154,.55),10px 10px 0 rgba(20,224,200,.22),0 30px 60px rgba(0,0,0,.55)}}
+  .bcard-foot{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  .btn{font-family:var(--disp);font-size:12.5px;letter-spacing:.05em;border-radius:999px;padding:12px 18px;cursor:pointer;border:2px solid #0a0a12;min-height:44px}
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:3px 3px 0 #0a0a12,0 10px 22px rgba(255,46,154,.35)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.3);box-shadow:none}
+  .btn:active{transform:translateY(1px)}
+  .bingo-banner{display:none;margin-top:14px;background:var(--gold);color:#171106;border-radius:14px;padding:13px 16px;font-family:var(--disp);font-size:15px;text-align:center;box-shadow:0 0 26px rgba(255,201,60,.55)}
+  .bingo-banner.show{display:block}
+  .scorebar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .score{flex:1;min-width:130px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .score b{font-family:var(--disp);font-weight:400;font-size:22px;display:block}
+  .score span{font-size:12px;color:var(--muted);font-weight:600}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)}
+  .legend b{color:var(--gold);font-weight:800}
+  .legend .tl{color:var(--teal);font-weight:800}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .steps.c3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:960px){.steps{grid-template-columns:1fr 1fr}.steps.c3{grid-template-columns:1fr}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+  .step{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(255,255,255,.03);position:relative;overflow:hidden}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad)}
+  .step .num{font-family:var(--disp);font-size:30px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .step h3{font-family:var(--disp);font-weight:400;font-size:15px;margin:9px 0 7px;line-height:1.4}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* balls / randomization */
+  .balls{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .ball{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:15px;color:#0a0a12;flex:none;animation:bob 3.2s ease-in-out infinite}
+  .ball:nth-child(2n){animation-delay:.5s}.ball:nth-child(3n){animation-delay:1s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .ball.pk{background:radial-gradient(circle at 32% 30%,#ffb1dd,var(--pink) 62%);box-shadow:0 10px 22px rgba(255,46,154,.4)}
+  .ball.pp{background:radial-gradient(circle at 32% 30%,#d9c6ff,var(--purple) 62%);color:#fff;box-shadow:0 10px 22px rgba(139,92,246,.4)}
+  .ball.tl{background:radial-gradient(circle at 32% 30%,#b8fff4,var(--teal) 62%);box-shadow:0 10px 22px rgba(20,224,200,.4)}
+  .ball.gd{background:radial-gradient(circle at 32% 30%,#fff0b8,var(--gold) 62%);box-shadow:0 10px 22px rgba(255,201,60,.4)}
+  .minicards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  @media(max-width:760px){.minicards{grid-template-columns:1fr}}
+  .mini{border:1.5px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;background:rgba(255,255,255,.03)}
+  .mini h4{font-family:var(--disp);font-weight:400;font-size:12px;margin:0 0 10px;color:var(--gold);letter-spacing:.06em}
+  .mini .mg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .mini .mg i{aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.09);display:block}
+  .mini .mg i.h{background:var(--pink)} .mini .mg i.h2{background:var(--teal)} .mini .mg i.h3{background:var(--gold)} .mini .mg i.fr{background:var(--purple)}
+  .mini p{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+  /* staff phone */
+  .staffwrap{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:26px;margin-top:28px;align-items:start}
+  @media(max-width:860px){.staffwrap{grid-template-columns:1fr}}
+  .phone{border:2.5px solid rgba(255,255,255,.28);border-radius:30px;padding:10px;background:#000;box-shadow:0 22px 50px rgba(0,0,0,.6);max-width:380px}
+  .phone .scr{background:#0d0d1a;border-radius:22px;padding:16px 14px;overflow:hidden}
+  .phone .notch{width:56px;height:5px;border-radius:99px;background:rgba(255,255,255,.3);margin:0 auto 12px}
+  .phone h4{font-family:var(--disp);font-weight:400;font-size:13.5px;margin:0}
+  .phone .sub{font-size:12px;color:var(--muted);margin:4px 0 12px}
+  .checkin{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:13px;padding:10px 11px;margin-bottom:9px;background:rgba(255,255,255,.03)}
+  .avatar{width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-size:12px;color:#0a0a12}
+  .checkin .who{flex:1;min-width:0}
+  .checkin .who b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .checkin .who span{font-size:11.8px;color:var(--muted);display:block;line-height:1.35}
+  .vbtn{font-family:var(--disp);font-size:10.5px;border-radius:999px;border:2px solid #0a0a12;background:var(--grad);color:#fff;padding:9px 12px;cursor:pointer;min-height:38px;flex:none}
+  .vbtn.done{background:var(--teal);color:#0a0a12;cursor:default}
+  .phone .tally{margin-top:12px;font-size:12.5px;color:var(--muted);text-align:center}
+  .phone .tally b{color:var(--teal)}
+
+  /* actions */
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .act{border:1px solid rgba(139,92,246,.5);background:rgba(139,92,246,.09);border-radius:999px;padding:10px 15px;font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;min-height:38px}
+  .act.hot{border-color:rgba(255,46,154,.55);background:rgba(255,46,154,.09)}
+  .act.cool{border-color:rgba(20,224,200,.45);background:rgba(20,224,200,.07)}
+  .act.gold{border-color:rgba(255,201,60,.5);background:rgba(255,201,60,.07)}
+
+  /* tiers */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  @media(max-width:860px){.tiers{grid-template-columns:1fr}}
+  .tier{border-radius:20px;padding:24px;border:2px solid var(--line);background:rgba(255,255,255,.03);position:relative;transition:box-shadow .25s,border-color .25s,transform .25s}
+  .tier .tnum{font-family:var(--disp);font-size:34px}
+  .tier h3{font-family:var(--disp);font-weight:400;font-size:17px;margin:8px 0 8px}
+  .tier p{margin:0;color:var(--muted);font-size:14.5px}
+  .tier ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+  .tier.t1 .tnum{color:var(--teal)} .tier.t2 .tnum{color:#c4b0ff} .tier.t3 .tnum{color:var(--gold)}
+  .tier.t3{border-color:rgba(255,201,60,.5);background:linear-gradient(180deg,rgba(255,201,60,.09),rgba(255,46,154,.05))}
+  .tier.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,201,60,.25),0 0 34px rgba(255,201,60,.35);transform:translateY(-4px)}
+  .tier .you{position:absolute;top:14px;right:14px;font-family:var(--disp);font-size:10px;background:var(--gold);color:#171106;border-radius:999px;padding:6px 10px;display:none}
+  .tier.on .you{display:block}
+
+  /* role tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+  .tab{font-family:var(--disp);font-size:12px;letter-spacing:.04em;border-radius:999px;padding:12px 17px;cursor:pointer;background:rgba(255,255,255,.05);color:var(--ink);border:1.5px solid var(--line);min-height:44px}
+  .tab[aria-selected="true"]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(255,46,154,.35)}
+  .tabpanel{margin-top:16px}
+  .tabpanel[hidden]{display:none}
+
+  /* quote / pitch */
+  .pitch{border:2px solid rgba(255,46,154,.45);border-radius:20px;padding:26px;background:linear-gradient(160deg,rgba(255,46,154,.09),rgba(20,224,200,.04));margin-top:24px;position:relative}
+  .pitch::before{content:"“";font-family:var(--disp);font-size:64px;color:var(--pink);position:absolute;top:-6px;left:16px;opacity:.85}
+  .pitch p{margin:0;font-size:clamp(16px,2vw,19px);line-height:1.65;color:#efeaff;padding-top:20px}
+  .pitch p+p{margin-top:12px;padding-top:0}
+  .pitch .who{margin-top:16px;font-size:13px;color:var(--dim);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .flywheel{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+  @media(max-width:860px){.flywheel{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.flywheel{grid-template-columns:1fr}}
+  .fw{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.03);text-align:center}
+  .fw b{font-family:var(--disp);font-weight:400;font-size:13.5px;display:block;line-height:1.45}
+  .fw span{font-size:12.5px;color:var(--muted);display:block;margin-top:6px;line-height:1.45}
+  .fw .arr{color:var(--gold);font-size:18px;display:block;margin-top:8px}
+
+  /* route */
+  .route{display:grid;gap:0;margin-top:26px}
+  .stop{display:grid;grid-template-columns:52px 1fr;gap:16px}
+  .stop .rail{display:flex;flex-direction:column;align-items:center}
+  .stop .pin{width:46px;height:46px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;flex:none;border:2.5px solid #0a0a12}
+  .stop .pin img{width:26px;height:26px;object-fit:contain;transform:rotate(45deg)}
+  .stop .pin.pk{background:var(--pink);box-shadow:0 0 18px rgba(255,46,154,.6)}
+  .stop .pin.tl{background:var(--teal);box-shadow:0 0 18px rgba(20,224,200,.6)}
+  .stop .pin.gd{background:var(--gold);box-shadow:0 0 18px rgba(255,201,60,.6)}
+  .stop .pin.pp{background:var(--purple);box-shadow:0 0 18px rgba(139,92,246,.6)}
+  .stop .line{width:3px;flex:1;background:repeating-linear-gradient(180deg,rgba(255,255,255,.35) 0 7px,transparent 7px 14px);margin:5px 0}
+  .stop:last-child .line{display:none}
+  .stop .scard{border:1px solid var(--line);border-radius:15px;padding:15px 18px;background:rgba(255,255,255,.03);margin-bottom:16px}
+  .stop .scard b{font-family:var(--disp);font-weight:400;font-size:14.5px}
+  .stop .scard .tag{font-family:var(--body);font-size:10.5px;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+  .tag.bar{background:rgba(255,46,154,.16);color:#ff9fd2}.tag.spon{background:rgba(255,201,60,.16);color:var(--gold)}.tag.land{background:rgba(20,224,200,.14);color:var(--teal)}.tag.shop{background:rgba(139,92,246,.18);color:#cdb9ff}
+  .stop .scard p{margin:5px 0 0;color:var(--muted);font-size:14px}
+
+  footer{margin-top:64px;border-top:1px solid var(--line);padding:34px 0 10px;text-align:center}
+  footer .logo-full{height:64px;width:auto;margin:0 auto;display:block}
+  footer .fmark{width:74px;height:74px;object-fit:contain;margin:18px auto 0;display:block;filter:drop-shadow(0 0 16px rgba(255,46,154,.55))}
+  footer p{color:var(--dim);font-size:13.5px;max-width:560px;margin:14px auto 0}
+  footer .f-boozy{font-family:var(--disp);font-size:15px;color:var(--gold);letter-spacing:.08em;margin-top:18px}
+  .note{font-size:13px;color:var(--dim);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- SPONSOR STRIP -->
+  <div class="sponsor">
+    <span class="badge-games">★ NEW · GAMES</span>
+    <div class="sp-txt"><b>SPONSORED BY BARCRAWLING.APP</b>Boozy Bingo lives inside the app — Games tab, every plan.</div>
+    <img class="logo-mark-top" src="assets/asset-131cfbe5.png" alt="BarCrawling.app martini glass logo mark" />
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <h1 class="boozy">BOOZY<br>BINGO</h1>
+    <p class="byline">BY BARCRAWLING.APP</p>
+    <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="lede">A flashy retro digital bingo card that sends crawlers into <strong>bars, restaurants, shops, and landmarks</strong> to do real things — buy a drink, take the selfie, post it, purchase something — <strong>verified by staff</strong>, for bingos and tiered prizes. It's a reason to crawl. And a reason for businesses to pay to be on the card.</p>
+    <div class="hero-art" style="margin-top:28px">
+      <img src="assets/asset-4b91b77a.webp" alt="Retro neon bingo cage spilling pink, purple and teal bingo balls beside cocktails, a disco ball and glowing location pins" />
+      <div class="art-cap">
+        <span class="chip"><i class="pk"></i>5 × 5 card · FREE center</span>
+        <span class="chip"><i class="gd"></i>4 guaranteed actions per stop</span>
+        <span class="chip"><i></i>Staff-verified squares</span>
+        <span class="chip"><i class="pp"></i>3 prize tiers</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOC -->
+  <nav class="toc" aria-label="On this page"><div class="toc-in">
+    <a href="#play">Play the card</a><a href="#how">How it works</a><a href="#random">The shuffle</a><a href="#staff">Staff verify</a><a href="#actions">Actions</a><a href="#prizes">Prizes</a><a href="#roles">Who does what</a><a href="#bars">For bars</a><a href="#sponsors">Sponsors</a><a href="#create">Create a game</a><a href="#map">On the map</a>
+  </div></nav>
+
+  <!-- PLAYABLE CARD -->
+  <section id="play">
+    <p class="kicker">TRY IT · SAMPLE CARD</p>
+    <h2>Tap a square. <span class="grad">Feel the stamp.</span></h2>
+    <p class="lede2">This is the card every player starts with — the branded Boozy Bingo card, no template picking. In the app, a square only stamps after staff verify the action. Here, tap squares yourself to see how lines light up, then hit <strong>Deal a new card</strong> and watch the same actions land in completely different spots.</p>
+    <div class="play">
+      <div>
+        <div class="bcard" id="bcard">
+          <div class="bcard-head">
+            <img src="assets/asset-131cfbe5.png" alt="" />
+            <div class="t"><b>BOOZY BINGO</b><span>BarCrawling.app · Games</span></div>
+            <span class="live">LIVE GAME</span>
+          </div>
+          <div class="bingo-letters" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+          <div class="bgrid" id="bgrid" role="group" aria-label="Sample Boozy Bingo card"></div>
+          <div class="bingo-banner" id="bingoBanner">🎉 BINGO! That line counts toward your prize tier.</div>
+          <div class="bcard-foot">
+            <button class="btn btn-grad" id="dealBtn" type="button">🔀 Deal a new card</button>
+            <button class="btn btn-ghost" id="clearBtn" type="button">Clear stamps</button>
+          </div>
+        </div>
+        <div class="scorebar">
+          <div class="score"><b id="sqCount">1 / 25</b><span>squares stamped (FREE counts)</span></div>
+          <div class="score"><b id="bingoCount">0</b><span>bingos on this card</span></div>
+          <div class="score"><b id="tierNow">—</b><span>prize tier right now</span></div>
+        </div>
+        <p class="legend"><span><b>★ GOLD RING</b> = one stop's guaranteed actions — they're on <em>every</em> card.</span><span><span class="tl">TEAL STAMP</span> = staff verified it.</span></p>
+      </div>
+      <div>
+        <div class="panel">
+          <img class="mark-sm" src="assets/asset-131cfbe5.png" alt="" />
+          <h3>One card. Every player. Branded.</h3>
+          <p>Everybody starts with the <strong>same Boozy Bingo card</strong> — BarCrawling.app branding, flashy retro, dark neon pink → purple → teal on black. No template menu. A creator can customize the look <strong>after</strong> the game is created, but the game always launches on-brand.</p>
+          <ul>
+            <li><strong>5 × 5 grid</strong> with a FREE square in the center, like real bingo.</li>
+            <li>Squares <strong>stamp and fill</strong> when earned. Completed lines light up gold.</li>
+            <li>The card lives in the <strong>Games section</strong> and in the player's <strong>digital wallet under Games</strong> — separate from ticket stubs. It's their proof of what they won.</li>
+            <li>A player can earn <strong>multiple squares at one bar</strong> — one per verified action.</li>
+            <li>Each action counts <strong>once per player</strong> for now. Repeat plays can be switched on later.</li>
+          </ul>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <h3>Why it pulls people out the door</h3>
+          <p>Finishing a line always needs <strong>one more stop</strong>. That “one more bar” feeling is the whole engine — people build their own crawl around the card, and every stop on it gets real foot traffic, real purchases, and real posts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <p class="kicker pk">HOW IT WORKS</p>
+    <h2>Scan in. Do the thing. <span class="grad">Get the stamp.</span></h2>
+    <p class="lede2">Self check-in by QR, human verification by staff. No verify, no square — so nobody wins from the couch.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Walk in</h3><p>Player walks into a participating bar or sponsor stop on the crawl.</p></div>
+      <div class="step"><div class="num">2</div><h3>Scan the QR</h3><p>They scan that location's <strong>unique QR code</strong> posted in the venue. Self check-in — the card instantly ports into their wallet and Games section.</p></div>
+      <div class="step"><div class="num">3</div><h3>Do the action</h3><p>Buy a drink. Take a selfie and post it tagging the bar. Order the house special. Sing karaoke. Buy a scoop at the sponsor shop. Photo at the landmark on the way.</p></div>
+      <div class="step"><div class="num">4</div><h3>Staff verify</h3><p>Staff see the player on the checked-in list, confirm the action happened, and award the square. The square fills on the player's card.</p></div>
+      <div class="step"><div class="num">5</div><h3>Bingos count themselves</h3><p>Rows, columns, and diagonals are tracked automatically. No paper, no daubers, no arguments.</p></div>
+      <div class="step"><div class="num">6</div><h3>Climb the tiers</h3><p>More bingos = higher prize tier. The saved card in their wallet is the proof of what they won.</p></div>
+      <div class="step"><div class="num">7</div><h3>One more stop</h3><p>Every unfinished line points at the next stop — so the night keeps moving and every business on the card keeps winning.</p></div>
+      <div class="step" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px">
+        <img src="assets/asset-131cfbe5.png" alt="" style="width:52px;height:52px;object-fit:contain" />
+        <p style="color:var(--ink);font-weight:700;font-size:15.5px">The card is the attraction.<br><span style="color:var(--muted);font-weight:500">People create their own crawl just to play it.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANDOMIZATION -->
+  <section id="random">
+    <p class="kicker gd">THE SHUFFLE · PURE LUCK</p>
+    <h2>Same stops. Same actions. <span class="grad">Different luck.</span></h2>
+    <p class="lede2">Bingo is a game of chance, so the shuffle happens when the card is dealt — exactly like real bingo.</p>
+    <div class="balls" aria-hidden="true">
+      <span class="ball pk">B-7</span><span class="ball tl">I-22</span><span class="ball gd">N-★</span><span class="ball pp">G-48</span><span class="ball pk">O-61</span><span class="ball tl">B-12</span><span class="ball pp">G-55</span>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h3>1 · Every stop picks four</h3><p>Each participating location chooses <strong>four actions</strong> people can take at their place — from the pre-made list, or custom actions they type themselves.</p></div>
+      <div class="panel"><h3>2 · Those four are guaranteed</h3><p>Every location's four actions go on <strong>every player's card</strong>. Every card sends people to every participating location. Nobody gets skipped.</p></div>
+      <div class="panel"><h3>3 · The city fills the rest</h3><p>Remaining squares fill with actions from around the city — <strong>landmark photos, sponsor stops, and pre-made actions</strong> — until the card is full.</p></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3>Then positions shuffle per player</h3>
+      <p>Your buddy might need the bar, karaoke, and a landmark selfie in a row. You might need a house special, a scoop at the sponsor shop, and a review. <strong>Which squares line up into a bingo is pure chance</strong> — that's what sends people to one more stop to finish a line. Try it above: deal a new card and the same actions scatter to new spots.</p>
+      <div class="minicards">
+        <div class="mini"><h4>PLAYER 1'S CARD</h4><div class="mg"><i class="h"></i><i></i><i></i><i class="h2"></i><i></i><i></i><i class="h"></i><i></i><i></i><i></i><i></i><i></i><i class="fr"></i><i class="h3"></i><i></i><i class="h2"></i><i></i><i></i><i></i><i class="h"></i><i></i><i class="h3"></i><i></i><i></i><i></i></div><p>Karaoke sits top-left — one stamp from a diagonal.</p></div>
+        <div class="mini"><h4>PLAYER 2'S CARD</h4><div class="mg"><i></i><i class="h2"></i><i></i><i></i><i class="h"></i><i></i><i></i><i class="h3"></i><i></i><i></i><i class="h"></i><i></i><i class="fr"></i><i></i><i class="h2"></i><i></i><i></i><i></i><i class="h"></i><i></i><i class="h3"></i><i></i><i></i><i></i><i></i></div><p>Same actions — karaoke landed bottom row. Different chase.</p></div>
+        <div class="mini"><h4>PLAYER 3'S CARD</h4><div class="mg"><i></i><i></i><i class="h"></i><i></i><i class="h3"></i><i class="h2"></i><i></i><i></i><i class="h"></i><i></i><i></i><i class="h3"></i><i class="fr"></i><i></i><i></i><i></i><i></i><i></i><i class="h2"></i><i class="h"></i><i></i><i></i><i class="h3"></i><i></i><i></i></div><p>The FREE center is the only square all three share.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF VERIFY -->
+  <section id="staff">
+    <p class="kicker">STAFF SIDE · ASSIGN POINTS</p>
+    <h2>Checked in? <span class="grad">Staff call it.</span></h2>
+    <p class="lede2">On the bar and organizer side there's an assign-points screen. Staff see <strong>everybody who has scanned in at their location</strong>, the player says their name, staff tap it, confirm the action, and award the square. Try the demo — tap Verify.</p>
+    <div class="staffwrap">
+      <div class="phone" aria-label="Demo of the staff assign-points screen">
+        <div class="scr">
+          <div class="notch"></div>
+          <h4>CHECKED IN · YOUR BAR</h4>
+          <p class="sub">Tap a name to confirm their action and award the square.</p>
+          <div id="checkinList"></div>
+          <p class="tally">Squares awarded tonight: <b id="tallyCount">0</b></p>
+        </div>
+      </div>
+      <div>
+        <div class="grid2" style="margin-top:0">
+          <div class="panel"><h3>One responsible person</h3><p>Each location has <strong>one person responsible</strong> for making sure actions actually happened before squares are awarded. Simple, accountable, hard to game.</p></div>
+          <div class="panel"><h3>No POS integration needed</h3><p>Bars don't all run the same point-of-sale, so staff award <strong>is</strong> the verification for now. POS integrations can come later — the game doesn't wait on them.</p></div>
+          <div class="panel"><h3>Multiple squares, one bar</h3><p>A bar can put several actions in play, so one player can earn <strong>multiple squares in a single visit</strong> — each one verified on its own.</p></div>
+          <div class="panel"><h3>Once per action</h3><p>For now, each action can be earned <strong>once per player</strong>. If a location wants replay action later, repeat plays can be turned on.</p></div>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <img class="mark-sm" src="assets/asset-131cfbe5.png" alt="" />
+          <h3>What the bar sees</h3>
+          <p>A live list of real people standing in their bar, what each one did to earn their square, and a running count of squares and bingos. That's not a coupon blast — that's <strong>tracked foot traffic</strong> the owner can watch happen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIONS -->
+  <section id="actions">
+    <p class="kicker pp">THE ACTION LIBRARY</p>
+    <h2>Pick from the list — <span class="grad">or write your own.</span></h2>
+    <p class="lede2">Creators pick pre-made actions or type custom ones. Each location chooses <strong>four</strong> for its guaranteed spots; the rest of the pool fills cards across the city. Actions happen at the bar, at a sponsor stop, or on the way — like a photo at a famous local landmark.</p>
+    <div class="actions">
+      <span class="act hot">🍸 Buy a drink</span>
+      <span class="act hot">🤳 Selfie in the bar — post &amp; tag the bar</span>
+      <span class="act">🏠 Order the house special</span>
+      <span class="act">🥃 Try the featured shot</span>
+      <span class="act cool">🎤 Sing karaoke</span>
+      <span class="act cool">💃 Dance to a song</span>
+      <span class="act gold">💵 Tip your bartender</span>
+      <span class="act">👋 Meet someone new — photo together</span>
+      <span class="act">🔎 Find the hidden logo in the bar</span>
+      <span class="act cool">📍 Landmark photo</span>
+      <span class="act gold">✅ Check in at the stop</span>
+      <span class="act">📲 Follow the bar on Instagram</span>
+      <span class="act gold">⭐ Leave a Google review / add a selfie to Google</span>
+      <span class="act hot">🍔 Order food</span>
+      <span class="act cool">🎱 Play pool or darts</span>
+      <span class="act">🧑‍🤝‍🧑 Bring a friend who's never been</span>
+      <span class="act gold">🛍️ Purchase something at the sponsor stop</span>
+      <span class="act" style="border-style:dashed;border-color:rgba(255,201,60,.7);background:rgba(255,201,60,.06)">✏️ + Your custom action — type anything</span>
+    </div>
+    <p class="note">Every action is something a business actually wants: a purchase, a post, a follow, a review, a photo on Google. The game just makes it fun to do.</p>
+  </section>
+
+  <!-- PRIZES -->
+  <section id="prizes">
+    <p class="kicker gd">PRIZE TIERS</p>
+    <h2>More bingos, <span class="grad">bigger pool.</span></h2>
+    <p class="lede2">Tiered prize pools by bingo count. These are the starting tiers — <strong>the creator can change the numbers</strong>. Prizes come from the bars and sponsor businesses themselves, so winning sends people right back through their doors. Stamp squares on the sample card above and watch your tier light up.</p>
+    <div class="tiers">
+      <div class="tier t1" id="tier1"><span class="you">YOU'RE HERE</span><div class="tnum">1–3</div><h3>BINGOS · STARTER POOL</h3><p>The “I played and it paid off” tier. Easy to reach, keeps everybody in the game.</p><ul><li>Free drink</li><li>Free appetizer</li><li>Bar merch</li></ul></div>
+      <div class="tier t2" id="tier2"><span class="you">YOU'RE HERE</span><div class="tnum">3–5</div><h3>BINGOS · MIDDLE POOL</h3><p>For crawlers who worked the whole card across multiple stops.</p><ul><li>Gift cards</li><li>Bigger bar prizes</li><li>Sponsor-stop prizes</li></ul></div>
+      <div class="tier t3" id="tier3"><span class="you">YOU'RE HERE</span><div class="tnum">6+</div><h3>BINGOS · MAJOR POOL · OVER 5</h3><p>The headline prizes. The ones people talk about, post about, and come back to chase.</p><ul><li>Major prizes from participating businesses</li><li>The prizes that headline the event</li></ul></div>
+    </div>
+    <p class="note">Prize examples are the kinds of prizes participating bars and sponsors put up — each game's actual prizes are set by its creator when the game is built.</p>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles">
+    <p class="kicker">WHO DOES WHAT</p>
+    <h2>Everybody has <span class="grad">a job.</span></h2>
+    <div class="tabs" role="tablist" aria-label="Roles">
+      <button class="tab" role="tab" aria-selected="true" data-tab="t-crawlers" type="button">🧑 Crawlers</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="t-bars" type="button">🍸 Bars</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="t-orgs" type="button">🎉 Event Organizers</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="t-sponsors" type="button">⭐ Sponsor stops</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="t-platform" type="button">📍 BarCrawling.app</button>
+    </div>
+    <div class="tabpanel" id="t-crawlers" role="tabpanel">
+      <div class="panel"><h3>Crawlers play. That's it — and it's the fun part.</h3><p>Crawlers <strong>can only play</strong> — they can't create games. They find Boozy Bingo in the Games section, scan QR codes at stops, do actions, get staff-verified stamps, chase bingos, and land in prize tiers. Their cards save in the <strong>Games section and the wallet's Games area</strong> as proof. The Games tab shows for everybody, on all plans.</p></div>
+    </div>
+    <div class="tabpanel" id="t-bars" role="tabpanel" hidden>
+      <div class="panel"><h3>Bars create, verify, and award.</h3><p>Bars can <strong>create their own Boozy Bingo games</strong>, pick their four actions, post their unique QR code, and run the assign-points screen — see who's checked in, tap the name, confirm the action, award the square. They put up prizes that bring winners back in.</p></div>
+    </div>
+    <div class="tabpanel" id="t-orgs" role="tabpanel" hidden>
+      <div class="panel"><h3>Organizers run the whole crawl.</h3><p>Event Organizers create games for a <strong>full crawl or major event</strong>: they add every stop, collect each location's four actions, set prize tiers and dates, and watch check-ins, squares, bingos, and tier entries roll in. The rest of the card is filled by the platform's partner and sponsor stops — that's the platform's job, not the organizer's. Edit or delete anytime.</p></div>
+    </div>
+    <div class="tabpanel" id="t-sponsors" role="tabpanel" hidden>
+      <div class="panel"><h3>Any business can be a stop.</h3><p>Sponsor stops are businesses that <strong>aren't bars</strong> — restaurants, ice cream shops, retail, whatever sits near the crawl. They pay to be on the card, get their own QR code and staff-verify flow, and their branding rides on their squares and on the map. Players have to walk in and buy something or promote them to earn the square.</p></div>
+    </div>
+    <div class="tabpanel" id="t-platform" role="tabpanel" hidden>
+      <div class="panel"><img class="mark-sm" src="assets/asset-131cfbe5.png" alt="" /><h3>The platform recruits and runs it.</h3><p><strong>BarCrawling.app</strong> recruits the participating bars and the sponsor list, runs the game inside the app, and puts Boozy Bingo <strong>on the map</strong> for the major event. Sponsorship dollars fund more ads — which bring more crawlers — which make every stop worth more.</p></div>
+    </div>
+  </section>
+
+  <!-- FOR BARS -->
+  <section id="bars">
+    <p class="kicker pk">HOW IT'S PRESENTED TO EACH BAR</p>
+    <h2>The pitch <span class="grad">to bars.</span></h2>
+    <div class="pitch">
+      <p>We're running Boozy Bingo inside BarCrawling.app for this major event. Your bar is a stop on <strong>every player's card — guaranteed</strong>. You pick four actions people take in your bar. Players scan your QR code, do the action, your staff clicks their name and awards the square.</p>
+      <p>That means people in your bar buying drinks, taking selfies, posting and tagging you, following you, reviewing you — real customers and free promotion, tracked in the app. You see who checked in. Prizes bring winners back. All you need is the QR code posted and one staff person responsible for verifying.</p>
+      <p class="who">— How Boozy Bingo is presented to each participating bar</p>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h3>Guaranteed traffic</h3><p>Your four actions are on <strong>every card dealt</strong>. You're not hoping to be picked — you're built into the game.</p></div>
+      <div class="panel"><h3>Promotion you can watch</h3><p>Selfies posted, tags, follows, Google reviews — happening in your bar, <strong>counted in the app</strong>, not guessed at later.</p></div>
+      <div class="panel"><h3>Almost zero lift</h3><p>Post the QR code. Put one person on verify duty. <strong>No POS integration</strong>, no new hardware, no paper cards.</p></div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section id="sponsors">
+    <p class="kicker gd">PARTNER SPONSORS</p>
+    <h2>Not a bar? <span class="grad">You're still a stop.</span></h2>
+    <p class="lede2">We take Boozy Bingo to businesses that would never buy bar advertising — because this isn't bar advertising. It's a line of crawlers walking through their door.</p>
+    <div class="pitch" style="border-color:rgba(255,201,60,.55);background:linear-gradient(160deg,rgba(255,201,60,.08),rgba(20,224,200,.04))">
+      <p>We're sending a huge bar crawl through this area, and we can make your business <strong>one of the stops</strong>. Players have to come in here and either <strong>spend money</strong> or <strong>get you free promotion</strong> — a selfie added to Google, a review, a post tagging you. That's foot traffic and advertising you can see happen. This is what it costs to participate.</p>
+      <p>If not — no worries, all good. We'll send them to your neighbors.</p>
+      <p class="who">— The sponsor pitch. If they pass, we move to the next business — their neighbor or competitor gets the stop and the traffic instead.</p>
+    </div>
+    <div class="flywheel">
+      <div class="fw"><b>SPONSORS PAY TO BE STOPS</b><span>Restaurants, ice cream shops, retail — any business near the crawl.</span><span class="arr">➜</span></div>
+      <div class="fw"><b>SPONSORSHIP FUNDS MORE ADS</b><span>More ads for the event, run by the platform.</span><span class="arr">➜</span></div>
+      <div class="fw"><b>ADS BRING MORE CRAWLERS</b><span>More players scanning, buying, posting at every stop.</span><span class="arr">➜</span></div>
+      <div class="fw"><b>EVERY STOP IS WORTH MORE</b><span>Which makes the next sponsorship an easier yes.</span><span class="arr">↺</span></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>What a sponsor stop gets</h3><ul><li>A guaranteed spot in the action pool — players must visit to earn the square</li><li>Their <strong>branding on their squares</strong> and a marked spot on the crawl map</li><li>Their own <strong>unique QR code</strong> and the same staff-verify flow as any bar</li><li>Purchases, Google selfies, and reviews from real crawlers</li></ul></div>
+      <div class="panel"><h3>What stays private</h3><p>What each sponsor paid is tracked by the creator on the back end. <strong>Players never see that number.</strong> On the card, a sponsor stop just looks like part of the night out — because it is.</p></div>
+    </div>
+  </section>
+
+  <!-- CREATE -->
+  <section id="create">
+    <p class="kicker">CREATE A GAME</p>
+    <h2>Bars &amp; organizers: <span class="grad">live in six steps.</span></h2>
+    <p class="lede2">The Games tab shows for everybody. Crawlers see <strong>play only</strong>; bars and Event Organizers see <strong>create</strong>. Boozy Bingo is the first game in the section — more mini-games join it later.</p>
+    <div class="steps c3">
+      <div class="step"><div class="num">1</div><h3>Open Games → Create</h3><p>Create Boozy Bingo. It starts as the branded retro card — no template choice.</p></div>
+      <div class="step"><div class="num">2</div><h3>Add your stops</h3><p>Bars, restaurants, shops, landmarks, sponsors. Each stop gets its <strong>own unique QR code</strong> to post in the venue.</p></div>
+      <div class="step"><div class="num">3</div><h3>Collect the fours</h3><p>Each location picks its <strong>four actions</strong> — pre-made or custom — things that happen inside their place. That's all they choose. The platform fills the rest of the card with actions at <strong>neighboring partner and sponsor businesses</strong> it brings in; the location doesn't pick those. Participation is <strong>free right now</strong> while we build traction — down the road, businesses will pay to be on the card.</p></div>
+      <div class="step"><div class="num">4</div><h3>Set prizes &amp; dates</h3><p>Set the tier cutoffs (starting at 1–3 / 3–5 / over 5) and the prizes each business is putting up.</p></div>
+      <div class="step"><div class="num">5</div><h3>Save — it's live</h3><p>Boom, the game is live. Players scanning any stop's QR get the card in their wallet instantly.</p></div>
+      <div class="step"><div class="num">6</div><h3>Customize &amp; run it</h3><p>Customize the card look after creating, if you want. During the event, staff run assign-points; you watch check-ins, squares, bingos, and tier entries. Edit or delete anytime.</p></div>
+    </div>
+  </section>
+
+  <!-- ON THE MAP -->
+  <section id="map">
+    <p class="kicker pk">ON THE MAP</p>
+    <h2>Boozy Bingo, <span class="grad">on the map.</span></h2>
+    <p class="lede2">For the major event, the game shows in the <strong>Games section</strong>, on the <strong>event page</strong>, and its stops show on the <strong>crawl map</strong> — so a player staring at an unfinished line can see exactly where to go next. Sponsor stops are marked on the map and carry their branding on the card.</p>
+    <div class="route" aria-label="Example crawl route with Boozy Bingo stops">
+      <div class="stop"><div class="rail"><div class="pin pk"><img src="assets/asset-131cfbe5.png" alt="" /></div><div class="line"></div></div><div class="scard"><b>START · BAR STOP</b><span class="tag bar">BAR</span><p>Scan the QR at the door — card lands in your wallet. First guaranteed four: buy a drink, house special, selfie + tag, find the hidden logo.</p></div></div>
+      <div class="stop"><div class="rail"><div class="pin gd"><img src="assets/asset-131cfbe5.png" alt="" /></div><div class="line"></div></div><div class="scard"><b>SPONSOR STOP · ICE CREAM SHOP</b><span class="tag spon">SPONSOR</span><p>Not a bar — a stop anyway. Buy a scoop or add a selfie to Google. Staff verify, square stamps, and the shop just got crawl traffic it never would have bought.</p></div></div>
+      <div class="stop"><div class="rail"><div class="pin tl"><img src="assets/asset-131cfbe5.png" alt="" /></div><div class="line"></div></div><div class="scard"><b>LANDMARK PHOTO</b><span class="tag land">CITY</span><p>On the way to the next bar: photo at a famous local spot. City actions fill the card so the crawl covers ground, not just bar stools.</p></div></div>
+      <div class="stop"><div class="rail"><div class="pin pp"><img src="assets/asset-131cfbe5.png" alt="" /></div><div class="line"></div></div><div class="scard"><b>SHOP STOP · RETAIL</b><span class="tag shop">SHOP</span><p>Purchase something, get verified, keep the line alive. Every business type near the route is a candidate stop.</p></div></div>
+      <div class="stop"><div class="rail"><div class="pin pk"><img src="assets/asset-131cfbe5.png" alt="" /></div></div><div class="scard"><b>FINAL BAR · BINGO!</b><span class="tag bar">BAR</span><p>Karaoke stamps the last square in the row. Bingo counts automatically, the tier updates, and the saved card in the wallet is the proof.</p></div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><img class="mark-sm" src="assets/asset-131cfbe5.png" alt="" /><h3>In the wallet, under Games</h3><p>Scanned cards live in the player's digital wallet in their own <strong>Games section — separate from ticket stubs</strong> — and in the app's Games section. Old cards stay saved as proof of bingos won and tiers reached.</p></div>
+      <div class="panel"><h3>The attraction loop</h3><p>The card itself is the draw: people <strong>create their own crawl just to play it</strong>, and finishing a bingo always sends them to one more stop. Bars get customers, sponsors get traffic, crawlers get a game worth going out for.</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img class="logo-full" src="assets/asset-56139330.png" alt="BarCrawling.app logo" />
+    <p>Boozy Bingo by BarCrawling.app — a retro digital bingo game for bars, restaurants, shops, landmarks, and the crawlers who love them. Scan in, do the action, staff verify, chase the bingo.</p>
+    <p>Sponsored by BarCrawling.app · Bar Growth OS</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Sample bingo card ---------- */
+  var ACTIONS = [
+    {a:"Buy a drink", v:"At the bar", g:true},
+    {a:"Order the house special", v:"At the bar", g:true},
+    {a:"Selfie + tag the bar", v:"At the bar", g:true},
+    {a:"Find the hidden logo", v:"At the bar", g:true},
+    {a:"Sing karaoke", v:"At the bar"},
+    {a:"Dance to a song", v:"At the bar"},
+    {a:"Try the featured shot", v:"At the bar"},
+    {a:"Play pool or darts", v:"At the bar"},
+    {a:"Tip your bartender", v:"Any bar"},
+    {a:"Order food", v:"Restaurant"},
+    {a:"Order an appetizer", v:"Restaurant"},
+    {a:"Buy a scoop", v:"Sponsor"},
+    {a:"Selfie for Google", v:"Sponsor"},
+    {a:"Purchase something", v:"Shop"},
+    {a:"Leave a review", v:"Any stop"},
+    {a:"Follow on Instagram", v:"Any stop"},
+    {a:"Check in", v:"Any stop"},
+    {a:"High-five the staff", v:"Any stop"},
+    {a:"Landmark photo", v:"City"},
+    {a:"Photo with the mural", v:"City"},
+    {a:"Snap the neon sign", v:"City"},
+    {a:"Meet someone new", v:"Anywhere"},
+    {a:"Bring a new friend", v:"Anywhere"},
+    {a:"Post a story", v:"Anywhere"}
+  ];
+  var grid = document.getElementById('bgrid');
+  var banner = document.getElementById('bingoBanner');
+  var stamped = {}; // index -> true
+  var layout = [];
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function deal(){
+    layout = shuffle(ACTIONS);
+    stamped = {};
+    render();
+  }
+
+  function render(){
+    grid.innerHTML = "";
+    var pos = 0;
+    for (var i = 0; i < 25; i++){
+      (function(i){
+        var btn = document.createElement('button');
+        btn.type = "button";
+        btn.className = "sq";
+        if (i === 12){
+          btn.classList.add('free','done');
+          btn.disabled = true;
+          btn.setAttribute('aria-label','FREE square');
+          btn.innerHTML = '<span class="a">★ FREE ★</span><span class="v">BarCrawling.app</span><span class="stamp"><i>ON THE HOUSE</i></span>';
+        } else {
+          var item = layout[pos++];
+          btn.dataset.idx = i;
+          if (item.g) btn.classList.add('guar');
+          if (stamped[i]) btn.classList.add('done');
+          btn.setAttribute('aria-label', item.a + ' — ' + item.v + (stamped[i] ? ' (stamped)' : ''));
+          btn.innerHTML = '<span class="a"></span><span class="v"></span><span class="stamp"><i>VERIFIED</i></span>';
+          btn.querySelector('.a').textContent = item.a;
+          btn.querySelector('.v').textContent = item.v;
+          btn.addEventListener('click', function(){
+            if (stamped[i]) { delete stamped[i]; } else { stamped[i] = true; }
+            render();
+          });
+        }
+        grid.appendChild(btn);
+      })(i);
+    }
+    updateScore();
+  }
+
+  function isDone(i){ return i === 12 || !!stamped[i]; }
+
+  function lines(){
+    var L = [];
+    var r, c;
+    for (r = 0; r < 5; r++) L.push([r*5, r*5+1, r*5+2, r*5+3, r*5+4]);
+    for (c = 0; c < 5; c++) L.push([c, c+5, c+10, c+15, c+20]);
+    L.push([0,6,12,18,24]); L.push([4,8,12,16,20]);
+    return L;
+  }
+
+  function updateScore(){
+    var count = 1 + Object.keys(stamped).length;
+    document.getElementById('sqCount').textContent = count + " / 25";
+    var winLines = lines().filter(function(L){ return L.every(isDone); });
+    var n = winLines.length;
+    document.getElementById('bingoCount').textContent = n;
+    var tier = "—", tid = null;
+    if (n >= 1 && n <= 3) { tier = "Starter pool"; tid = 'tier1'; }
+    else if (n >= 4 && n <= 5) { tier = "Middle pool"; tid = 'tier2'; }
+    else if (n > 5) { tier = "Major pool"; tid = 'tier3'; }
+    document.getElementById('tierNow').textContent = tier;
+    ['tier1','tier2','tier3'].forEach(function(id){
+      document.getElementById(id).classList.toggle('on', id === tid);
+    });
+    banner.classList.toggle('show', n > 0);
+    if (n > 0) banner.textContent = n === 1 ? "🎉 BINGO! That line counts toward your prize tier." : "🎉 " + n + " BINGOS! You're climbing the prize tiers.";
+    // highlight winning squares
+    var cells = grid.children;
+    winLines.forEach(function(L){ L.forEach(function(i){ if (cells[i]) cells[i].classList.add('win'); }); });
+  }
+
+  document.getElementById('dealBtn').addEventListener('click', deal);
+  document.getElementById('clearBtn').addEventListener('click', function(){ stamped = {}; render(); });
+  deal();
+
+  /* ---------- Staff verify demo ---------- */
+  var PEOPLE = [
+    {n:"Maya R.", a:"Bought a drink", c:"#ff2e9a"},
+    {n:"Devon K.", a:"Selfie posted + tagged the bar", c:"#14e0c8"},
+    {n:"Priya S.", a:"Ordered the house special", c:"#ffc93c"},
+    {n:"Jordan T.", a:"Sang karaoke", c:"#8b5cf6"}
+  ];
+  var list = document.getElementById('checkinList');
+  var tally = 0;
+  PEOPLE.forEach(function(p){
+    var row = document.createElement('div');
+    row.className = "checkin";
+    var initials = p.n.split(' ').map(function(w){ return w[0]; }).join('');
+    row.innerHTML = '<span class="avatar"></span><span class="who"><b></b><span></span></span>';
+    var av = row.querySelector('.avatar');
+    av.textContent = initials; av.style.background = p.c;
+    row.querySelector('.who b').textContent = p.n;
+    row.querySelector('.who span').textContent = p.a;
+    var b = document.createElement('button');
+    b.type = "button"; b.className = "vbtn"; b.textContent = "Verify ✓";
+    b.setAttribute('aria-label', 'Verify ' + p.a + ' for ' + p.n);
+    b.addEventListener('click', function(){
+      if (b.classList.contains('done')) return;
+      b.classList.add('done'); b.textContent = "★ Awarded";
+      tally++;
+      document.getElementById('tallyCount').textContent = tally;
+    });
+    row.appendChild(b);
+    list.appendChild(row);
+  });
+
+  /* ---------- Role tabs ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      document.querySelectorAll('.tabpanel').forEach(function(p){ p.hidden = true; });
+      document.getElementById(t.dataset.tab).hidden = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
